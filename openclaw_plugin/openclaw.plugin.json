@@ -1,0 +1,17 @@
+{
+  "id": "claw-obs",
+  "kind": "observability",
+  "name": "Claw Observability",
+  "description": "KV-cache monitoring, cost tracking, latency analysis and anomaly detection for OpenClaw agents",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "kvCacheEnabled": { "type": "boolean", "default": true },
+      "costTrackingEnabled": { "type": "boolean", "default": true },
+      "latencyTrackingEnabled": { "type": "boolean", "default": true },
+      "anomalyDetectionEnabled": { "type": "boolean", "default": true },
+      "agentTracingEnabled": { "type": "boolean", "default": true }
+    }
+  },
+  "activation": { "onStartup": true }
+}

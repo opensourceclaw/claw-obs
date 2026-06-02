@@ -1,0 +1,17 @@
+{
+  "name": "claw-obs-openclaw-plugin",
+  "version": "1.0.0",
+  "description": "claw-obs OpenClaw integration plugin",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && cp openclaw.plugin.json dist/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "claw-obs": "file:.."
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
