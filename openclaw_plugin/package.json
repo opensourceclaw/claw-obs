@@ -3,8 +3,12 @@
   "version": "1.0.0",
   "description": "claw-obs OpenClaw integration plugin",
   "main": "dist/index.js",
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "hooks": true
+  },
   "scripts": {
-    "build": "tsc && cp openclaw.plugin.json dist/",
+    "build": "tsc && cp openclaw.plugin.json HOOK.md dist/",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
