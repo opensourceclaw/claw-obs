@@ -4,7 +4,7 @@
   "description": "claw-obs OpenClaw integration plugin",
   "main": "dist/index.js",
   "openclaw": {
-    "extensions": ["./index.js"],
+    "extensions": ["./dist/index.js"],
     "hooks": true
   },
   "scripts": {
