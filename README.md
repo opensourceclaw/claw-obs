@@ -2,7 +2,7 @@
 
 **OpenClaw Observability Platform** — Tracing, Metrics, KV-cache Monitoring, Anomaly Detection
 
-[![Version](https://img.shields.io/badge/Version-1.2.0-blue)](https://github.com/opensourceclaw/claw-obs/releases)
+[![Version](https://img.shields.io/badge/Version-1.3.0-blue)](https://github.com/opensourceclaw/claw-obs/releases)
 
 ## Features
 
@@ -21,6 +21,15 @@
 - **EmailNotifier** — Send alerts via email
 - **SlackNotifier** — Send alerts to Slack channels
 - **WebhookNotifier** — Send alerts to generic HTTP endpoints
+
+### History & Export (v1.3.0+)
+
+- **AlertHistoryStorage** — Persistent alert history (memory/file)
+- **AlertSuppression** — Alert silencing and suppression rules
+- **PrometheusExporter** — Prometheus text format metrics export
+- **JsonExporter** — JSON format metrics export
+- **ConfigLoader** — YAML/JSON configuration with hot reload
+- **RetentionManager** — TTL-based data cleanup
 
 ## Installation
 
@@ -111,6 +120,7 @@ console.log(alerts);
 
 | Version | Date | Features |
 |---------|------|----------|
+| 1.3.0 | 2026-07-03 | History Storage, Metrics Exporters, Config Loader, Retention Manager, Alert Suppression |
 | 1.2.0 | 2026-07-03 | Alerting System (Rule Engine, Notifications) |
 | 1.1.1 | 2026-06-27 | RSI Integration |
 | 1.0.0 | 2026-Q2 | Production Ready |

@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0] - 2026-07-03
+
+### Added
+- **Alert History Storage** - Persistent storage for alert history
+  - Memory and file storage modes
+  - Batch write optimization
+  - Query by rule, severity, status, time range
+  - TTL cleanup support
+- **Metrics Exporters** - Export metrics in multiple formats
+  - `PrometheusExporter` - Prometheus text format with help text
+  - `JsonExporter` - JSON format with optional pretty print
+  - `MetricsExporter` manager for multiple exporters
+- **Config Loader** - YAML/JSON configuration support
+  - Load from file with validation
+  - Hot reload via file watching
+  - Environment variable support
+  - `ConfigValidationError` for detailed error reporting
+- **Retention Manager** - TTL-based data cleanup
+  - Automatic cleanup with configurable interval
+  - Callback-based cleanup for metrics and alerts
+  - Statistics tracking
+- **Alert Suppression** - Alert silencing management
+  - Time-based suppression rules
+  - Enable/disable suppression
+  - Auto-expiration and cleanup
+
+### Changed
+- Updated version to 1.3.0
+- Added js-yaml dependency for YAML config support
+- Enhanced module exports in main index.ts
+
 ## [1.2.0] - 2026-07-03
 
 ### Added

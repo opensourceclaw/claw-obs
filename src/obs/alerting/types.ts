@@ -154,3 +154,79 @@ export interface AlertStats {
   resolved: number;
   bySeverity: Record<AlertSeverity, number>;
 }
+
+// ──────────────────────────────────────────────────────────
+// v1.3.0: Alert History Types
+// ──────────────────────────────────────────────────────────
+
+/**
+ * Alert history entry
+ * Extends Alert with persistence fields
+ */
+export interface AlertHistoryEntry extends Alert {
+  /** Record creation time */
+  createdAt: number;
+  /** Last update time */
+  updatedAt: number;
+  /** Alert duration (ms) */
+  duration?: number;
+  /** Alert message */
+  message?: string;
+  /** Suppressed status */
+  suppressed?: boolean;
+  /** Suppression reason */
+  suppressionReason?: string;
+}
+
+/**
+ * Alert history storage configuration
+ */
+export interface HistoryStorageConfig {
+  /** Storage type: "memory" | "file" */
+  storageType: "memory" | "file";
+  /** File path (for file type) */
+  filePath?: string;
+  /** Max memory entries */
+  maxMemoryEntries?: number;
+  /** Batch write interval (ms) */
+  batchWriteInterval?: number;
+  /** Auto persist */
+  autoPersist?: boolean;
+}
+
+/**
+ * Alert history filter
+ */
+export interface AlertHistoryFilter {
+  /** Start time */
+  startTime?: number;
+  /** End time */
+  endTime?: number;
+  /** Status filter */
+  status?: AlertStatus[];
+  /** Severity filter */
+  severity?: AlertSeverity[];
+  /** Rule ID filter */
+  ruleId?: string;
+  /** Result limit */
+  limit?: number;
+  /** Sort order */
+  order?: "asc" | "desc";
+}
+
+/**
+ * Alert history statistics
+ */
+export interface AlertHistoryStats {
+  /** Total entries */
+  total: number;
+  /** By status */
+  byStatus: Record<AlertStatus, number>;
+  /** By severity */
+  bySeverity: Record<AlertSeverity, number>;
+  /** By rule */
+  byRule: Record<string, number>;
+  /** Time range */
+  oldestEntry?: number;
+  newestEntry?: number;
+}
