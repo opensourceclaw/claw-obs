@@ -2,6 +2,8 @@
 
 **OpenClaw Observability Platform** — Tracing, Metrics, KV-cache Monitoring, Anomaly Detection
 
+[![Version](https://img.shields.io/badge/Version-1.2.0-blue)](https://github.com/opensourceclaw/claw-obs/releases)
+
 ## Features
 
 - **EventBus** — Pub/Sub event bus for decoupled communication
@@ -12,6 +14,14 @@
 - **LatencyTracker** — p50/p95/p99 latency statistics
 - **AnomalyDetector** — Token spike detection, latency anomaly detection
 
+### Alerting System (v1.2.0+)
+
+- **AlertRuleEngine** — Rule evaluation engine for metrics thresholds
+- **AlertManager** — Core class for managing alerts
+- **EmailNotifier** — Send alerts via email
+- **SlackNotifier** — Send alerts to Slack channels
+- **WebhookNotifier** — Send alerts to generic HTTP endpoints
+
 ## Installation
 
 ```bash
@@ -19,6 +29,8 @@ npm install claw-obs
 ```
 
 ## Usage
+
+### Basic Observability
 
 ```typescript
 import { EventBus, AgentTracer, KVCacheMonitor } from 'claw-obs';
@@ -34,6 +46,36 @@ const trace = tracer.startTrace('agent-task', { agent: 'main' });
 kvMonitor.recordHit('layer-0');
 kvMonitor.recordMiss('layer-1');
 console.log(kvMonitor.getAverageHitRate());
+```
+
+### Alerting (v1.2.0+)
+
+```typescript
+import { AlertManager, AlertRuleEngine } from 'claw-obs';
+
+// Create alert manager
+const manager = new AlertManager();
+
+// Add a rule
+const rule = AlertRuleEngine.createRule(
+  'high-latency',
+  'High Latency Alert',
+  'latency',
+  'gt',
+  1000,
+  'high'
+);
+manager.addRule(rule);
+
+// Check metrics and get alerts
+const snapshot = {
+  timestamp: Date.now(),
+  metrics: {
+    latency: { p50: 200, p95: 1500, p99: 2000 },
+  }
+};
+const alerts = manager.check(snapshot);
+console.log(alerts);
 ```
 
 ## API
@@ -52,6 +94,26 @@ console.log(kvMonitor.getAverageHitRate());
 - `recordMiss(layer)` — Record cache miss
 - `getAverageHitRate()` — Get average hit rate
 - `detectDegradation()` — Detect cache degradation
+
+### AlertManager (v1.2.0+)
+- `addRule(rule)` — Add alert rule
+- `check(snapshot)` — Check metrics and generate alerts
+- `getActiveAlerts()` — Get firing alerts
+- `resolveAlert(alertId)` — Resolve an alert
+- `getStats()` — Get alert statistics
+
+### Notifiers (v1.2.0+)
+- `EmailNotifier` — Email notification
+- `SlackNotifier` — Slack notification
+- `WebhookNotifier` — Generic webhook notification
+
+## Version History
+
+| Version | Date | Features |
+|---------|------|----------|
+| 1.2.0 | 2026-07-03 | Alerting System (Rule Engine, Notifications) |
+| 1.1.1 | 2026-06-27 | RSI Integration |
+| 1.0.0 | 2026-Q2 | Production Ready |
 
 ## License
 
