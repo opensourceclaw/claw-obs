@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - 2026-08-01
+
+### Added
+- **Capability Layer** — `IObservationCapability` interface for OpenClaw Runtime
+  - `observe()` — Observation session with distributed tracing
+  - `collectMetrics()` — Unified metrics (tokens, cost, KV-cache, latency)
+  - `detectAnomalies()` — Token spike + latency anomaly detection
+  - `dispose()` — Resource cleanup
+- **ObservationCapability** class wrapping 7 internal components
+
+### Changed
+- All v1.3.0 public API remains backward-compatible
+
 ## [1.3.0] - 2026-07-03
 
 ### Added

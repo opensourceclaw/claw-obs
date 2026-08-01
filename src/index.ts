@@ -1,9 +1,18 @@
-/** claw-obs v1.3.0 — OpenClaw Observability Platform */
+/** claw-obs v2.0.0 — OpenClaw Observability Platform */
 export { EventBus } from "./obs/core/event_bus";
 export { AgentTracer } from "./obs/tracing/agent_tracer";
 export { TokenCounter, CostTracker } from "./obs/metrics/token_counter";
 export { KVCacheMonitor } from "./obs/metrics/kv_cache_monitor";
 export { LatencyTracker, AnomalyDetector } from "./obs/metrics/latency_tracker";
+
+// v2.0.0: Capability Layer
+export { ObservationCapability } from "./capability/index";
+export type {
+  IObservationCapability,
+  ObserveContext, ObserveResult,
+  MetricsFilter, MetricsResult,
+  AnomalyResult,
+} from "./capability/index";
 
 // Alerting (v1.2.0)
 export { AlertRuleEngine, AlertManager } from "./obs/alerting/index";
