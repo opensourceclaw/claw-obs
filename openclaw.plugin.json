@@ -1,0 +1,43 @@
+{
+  "id": "claw-obs",
+  "version": "2.0.0",
+  "kind": "observation",
+  "name": "Claw Observation Module",
+  "description": "System observation and metrics collection for AI agents",
+  "author": "OpenClaw Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opensourceclaw/claw-obs"
+  },
+  "capabilities": [
+    "observation-collect",
+    "observation-metrics",
+    "tracing-record",
+    "performance-monitor"
+  ],
+  "entry": "./openclaw_plugin/index.ts",
+  "exports": {
+    ".": "./openclaw_plugin/index.ts",
+    "./types": "./src/types.ts"
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "tracingEnabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable agent tracing"
+      },
+      "metricsEnabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable metrics collection"
+      }
+    },
+    "additionalProperties": false
+  }
+}

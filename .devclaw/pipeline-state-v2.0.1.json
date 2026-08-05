@@ -1,0 +1,27 @@
+{
+    "pipelineId": "pipeline-20260805-claw-obs-v201",
+    "version": "v2.0.1",
+    "project": "claw-obs",
+    "projectPath": "/Users/liantian/workspace/osprojects/claw-obs",
+    "stage": "CODE",
+    "subStage": "implementation",
+    "status": "in_progress",
+    "startedAt": "2026-08-05T08:55:00+08:00",
+    "objective": "Create standard claw_obs_plugin/ directory so OpenClaw loads claw-obs",
+    "priority": "P1",
+    "gates": {
+        "plan-approval-gate": "passed",
+        "design-review-gate": "skipped",
+        "code-review-gate": "pending",
+        "unit-test-gate": "pending",
+        "build-gate": "pending",
+        "test-gate": "pending",
+        "release-gate": "pending"
+    },
+    "naming": {
+        "Friday": "ArchitectAgent",
+        "Jarvis": "CodeAgent",
+        "Edith": "TestAgent",
+        "Peter": "ProductOwner"
+    }
+}

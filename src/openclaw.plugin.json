@@ -1,0 +1,23 @@
+{
+  "id": "claw-obs",
+  "version": "3.0.0",
+  "kind": "observation",
+  "name": "Claw Observation Module",
+  "description": "System observation and metrics collection",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": { "type": "boolean", "default": true },
+      "interval": { "type": "number", "default": 60000 }
+    }
+  },
+  "activation": { "onStartup": true },
+  "contracts": {
+    "capabilities": ["observation"],
+    "tools": [
+      "obs_collect",
+      "obs_metrics",
+      "obs_health"
+    ]
+  }
+}
