@@ -1,8 +1,8 @@
 {
   "id": "claw-obs",
   "name": "Claw Observability Platform",
-  "version": "2.0.1",
-  "description": "Observability platform for OpenClaw agents — tracing, metrics, alerting, and performance monitoring.",
+  "version": "2.1.0",
+  "description": "Observability platform for OpenClaw agents \u2014 tracing, metrics, alerting, and performance monitoring.",
   "activation": {
     "onStartup": true
   },
@@ -21,7 +21,10 @@
   },
   "contracts": {
     "tools": [
-      "obs_collect_metrics"
+      "obs_collect_metrics",
+      "obs_metrics",
+      "obs_health",
+      "obs_events"
     ]
   },
   "kind": "observation"
