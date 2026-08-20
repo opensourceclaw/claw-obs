@@ -1,5 +1,5 @@
 {
-  "name": "claw-obs",
+  "name": "@opensourceclaw/claw-obs",
   "version": "2.3.0",
   "description": "OpenClaw Observability Platform — Tracing, Metrics, Alerting, Anomaly Detection",
   "main": "dist/index.js",
@@ -21,5 +21,9 @@
     "@vitest/coverage-v8": "^1.6.1",
     "typescript": "^5.0.0",
     "vitest": "^1.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   }
 }
