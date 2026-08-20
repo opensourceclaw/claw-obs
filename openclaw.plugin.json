@@ -1,0 +1,29 @@
+{
+  "id": "claw-obs",
+  "version": "2.3.0",
+  "kind": "observability",
+  "name": "Claw Observability Platform",
+  "description": "Tracing, Metrics, Alerting, Anomaly Detection for OpenClaw agents",
+  "author": "OpenClaw Team",
+  "license": "MIT",
+  "capabilities": [
+    "tracing",
+    "metrics",
+    "alerting",
+    "anomaly-detection",
+    "observability"
+  ],
+  "entry": "./openclaw_plugin/index.ts",
+  "exports": {
+    ".": "./openclaw_plugin/index.ts"
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": { "type": "boolean", "default": true }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  }
+}
