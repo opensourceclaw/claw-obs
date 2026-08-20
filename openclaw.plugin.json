@@ -20,10 +20,16 @@
   "configSchema": {
     "type": "object",
     "properties": {
-      "enabled": { "type": "boolean", "default": true }
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
     }
   },
   "activation": {
     "onStartup": true
+  },
+  "contracts": {
+    "tools": []
   }
 }
