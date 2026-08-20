@@ -30,6 +30,13 @@
     "onStartup": true
   },
   "contracts": {
-    "tools": []
+    "tools": [
+      "obs_add_alert_rule",
+      "obs_evaluate_alerts",
+      "obs_alert_stats",
+      "obs_collect_metrics",
+      "obs_aggregate_metrics",
+      "obs_export_dashboard"
+    ]
   }
 }
