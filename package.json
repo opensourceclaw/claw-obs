@@ -17,6 +17,7 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
+    "@earendil-works/pi-agent-core": "^0.84.2",
     "@types/node": "^20.0.0",
     "@vitest/coverage-v8": "^1.6.1",
     "typescript": "^5.0.0",
@@ -25,5 +26,15 @@
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
     "access": "restricted"
+  },
+  "exports": {
+    "./pi": "./pi_plugin/index.ts",
+    ".": "dist/index.js"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "^0.84.2"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.52"
   }
 }
