@@ -1,6 +1,6 @@
 {
   "id": "claw-obs",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "kind": "observability",
   "name": "Claw Observability Platform",
   "description": "Tracing, Metrics, Alerting, Anomaly Detection for OpenClaw agents",
