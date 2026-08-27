@@ -49,7 +49,7 @@ export type {
 
 export class ObsPlugin implements OpenClawPlugin {
   readonly id = "claw-obs";
-  readonly version = "2.4.0";
+  readonly version = "2.4.1";
   readonly kind = "observability";
 
   readonly alerting: AlertEngine;
@@ -202,3 +202,5 @@ export class ObsPlugin implements OpenClawPlugin {
     return this.metrics.exportDashboard();
   }
 }
+
+export default new ObsPlugin();
