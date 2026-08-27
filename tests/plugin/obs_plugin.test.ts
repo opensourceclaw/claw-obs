@@ -5,7 +5,7 @@ describe("ObsPlugin entry", () => {
   it("implements OpenClawPlugin interface", () => {
     const p = new ObsPlugin();
     expect((p as OpenClawPlugin).id).toBe("claw-obs");
-    expect((p as OpenClawPlugin).version).toBe("2.4.0");
+    expect((p as OpenClawPlugin).version).toBe("2.4.1");
     expect((p as OpenClawPlugin).kind).toBe("observability");
   });
 
