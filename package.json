@@ -2,7 +2,7 @@
   "name": "@opensourceclaw/claw-obs",
   "version": "2.4.1",
   "description": "OpenClaw Observability Platform — Tracing, Metrics, Alerting, Anomaly Detection",
-  "main": "dist/index.js",
+  "main": "./openclaw_plugin/index.ts",
   "openclaw": {
     "extensions": [
       "./openclaw_plugin/index.ts"
@@ -29,7 +29,7 @@
   },
   "exports": {
     "./pi": "./pi_plugin/index.ts",
-    ".": "dist/index.js"
+    ".": "./openclaw_plugin/index.ts"
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2"
