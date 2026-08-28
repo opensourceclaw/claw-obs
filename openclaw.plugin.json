@@ -5,7 +5,7 @@
   "name": "Claw Observability Platform",
   "description": "Tracing, Metrics, Alerting, Anomaly Detection for OpenClaw agents",
   "author": "OpenClaw Team",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "capabilities": [
     "tracing",
     "metrics",
