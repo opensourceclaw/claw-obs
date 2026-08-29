@@ -1,5 +1,5 @@
 /**
- * claw-obs v2.4.1 — OpenClaw Plugin Entry Point (modern definePluginEntry interface)
+ * claw-obs v2.4.2 — OpenClaw Plugin Entry Point (modern definePluginEntry interface)
  *
  * Wraps AlertEngine (alerting) and MetricsAggregator (metrics) capabilities.
  */
