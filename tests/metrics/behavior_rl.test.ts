@@ -41,7 +41,10 @@ describe("R2: verifyDensity ≡ claw-rl formula", () => {
     const src = readFileSync(new URL("../../src/metrics/behavior.ts", import.meta.url), "utf8");
     expect(src).toContain("claw-rl SignalDeriver");
     expect(src).toContain("max(0.001, durationMs / 60000)");
-    const rl = readFileSync(new URL("../../../claw-rl/src/reward/SignalDeriver.ts", import.meta.url), "utf8");
-    expect(rl).toContain("0.001"); // rl 侧同源下限（互引双证）
+    // 跨仓原件在 CI 单仓 checkout 下不可达 → 快照 vendored 至 tests/fixtures/（同步责任见 fixture _note）
+    const snap = JSON.parse(readFileSync(new URL("../fixtures/signal-deriver-density.snapshot.json", import.meta.url), "utf8"));
+    expect(snap.source).toBe("claw-rl/src/reward/SignalDeriver.ts"); // 来源锚
+    expect(snap.formulaReturn).toContain("Math.max(0.001, dur / 60000)"); // rl 侧同源下限（互引双证）
+    expect(snap.lowerBoundMinutes).toBe(0.001);
   });
 });
