@@ -10,6 +10,8 @@ import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import { Type } from "@sinclair/typebox";
 import { AlertEngine } from "../src/alerting/engine";
 import { MetricsAggregator } from "../src/metrics/aggregator";
+import { computeBehaviorMetrics } from "../src/metrics/behavior";
+import { detectSnowball } from "../src/obs/anomaly/behavior";
 
 const alerts = new AlertEngine();
 const metrics = new MetricsAggregator();
@@ -108,6 +110,52 @@ export const obsTools: AgentTool[] = [
     execute: async (id) =>
       run(() => {
         return metrics.exportDashboard();
+      }),
+  },
+  // ── v2.5.0 additive: behavior metrics + composite alerts (signals, not gates) ──
+  {
+    name: "obs_behavior_metrics",
+    label: "Behavior Metrics",
+    description:
+      "Derive process behavior metrics (exploration/repeat-edit/verify-density) per substage window from tool-call records. Pure observation.",
+    parameters: Type.Object({
+      records: Type.Array(
+        Type.Object({
+          tool: Type.String({ description: "Host tool name (verbatim)" }),
+          target: Type.Optional(Type.String({ description: "Edit target for write-class calls" })),
+          substage: Type.Optional(Type.String({ description: "Window key; missing → 'unknown'" })),
+          timestamp: Type.Number({ description: "ms epoch" }),
+        }),
+        { description: "Tool-call records of the buffered window(s)" }
+      ),
+    }),
+    execute: async (id, params) =>
+      run(() => {
+        const p = params as { records: unknown };
+        return computeBehaviorMetrics(p.records as never);
+      }),
+  },
+  {
+    name: "obs_detect_snowball",
+    label: "Detect Snowball Signals",
+    description:
+      "Evaluate composite snowball-early-warning rules (thrash-high AND verify-low) over tool-call records. Returns alert events only — advisory signal.",
+    parameters: Type.Object({
+      records: Type.Array(
+        Type.Object({
+          tool: Type.String(),
+          target: Type.Optional(Type.String()),
+          substage: Type.Optional(Type.String()),
+          timestamp: Type.Number(),
+        }),
+        { description: "Tool-call records of the buffered window(s)" }
+      ),
+      ruleIdSuffix: Type.Optional(Type.String({ description: "Per-substage dedup suffix (rule-id convention)" })),
+    }),
+    execute: async (id, params) =>
+      run(() => {
+        const p = params as { records: unknown; ruleIdSuffix?: string };
+        return detectSnowball(p.records as never, alerts, { ruleIdSuffix: p.ruleIdSuffix });
       }),
   },
 ];
