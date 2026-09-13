@@ -1,6 +1,6 @@
 {
   "name": "@opensourceclaw/claw-obs",
-  "version": "2.4.2",
+  "version": "2.5.0",
   "description": "OpenClaw Observability Platform — Tracing, Metrics, Alerting, Anomaly Detection",
   "main": "./openclaw_plugin/index.ts",
   "openclaw": {
