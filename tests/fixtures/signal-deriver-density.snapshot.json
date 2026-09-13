@@ -1,0 +1,10 @@
+{
+  "_note": "Vendored snapshot of the claw-rl density formula that claw-obs's verifyDensity is verbatim-aligned with (design §1.3 cross-repo lock). The cross-repo source is unreachable in CI (single-repo checkout), so the cross-reference test asserts against this snapshot. Sync responsibility: when claw-rl/src/reward/SignalDeriver.ts changes its density formula or floor, re-vendor this snapshot (formula lines + sourceVersion + capturedFromCommit) and keep src/metrics/behavior.ts aligned.",
+  "source": "claw-rl/src/reward/SignalDeriver.ts",
+  "sourceVersion": "6.7.0",
+  "capturedFromCommit": "886484b",
+  "capturedAt": "2026-09-14",
+  "formulaComment": "   * density = count / max(0.001, durationMs/60000)。metadata.verifyActions 缺失或",
+  "formulaReturn": "    return count / Math.max(0.001, dur / 60000);",
+  "lowerBoundMinutes": 0.001
+}
