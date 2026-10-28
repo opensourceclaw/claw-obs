@@ -28,3 +28,16 @@
 
 - 不自动终止 pipeline;不做跨 run 聚合计费
 - 回执投 `inbox/inbox-results/`;commit 归 Friday
+
+---
+
+## 澄清附录(Friday,2026-10-28 17:20 — 动工前必读)
+
+原任务书 §3 沿用了 devclaw 的 ledger 模式,与 claw-obs 仓现实不符,澄清如下:
+
+1. **事件落点改为 claw-obs 本地事件流**:新增 additive 事件 schema(`stall-suspected` / `budget-exceeded`),追加写入 claw-obs 自有事件文件(jsonl,原子追加,与 behavior-vectors 同模式);**不要求 devclaw vendored ledger_events 同步**(claw-obs 无该副本,参照 claw-sec v2.6.0 先例:schema 单点在 devclaw)。
+2. **devclaw ledger kind 定义与 queryProcessMetrics 增维,从本单剥离**,归后续跨仓单(照 claw-sec v2.6.0 §3 模式:devclaw 定义 → claw-obs 消费)。
+3. 相应地,验收标准中「audit bundle 零渗透」「drift-lock」条款对本单**不适用**,替换为:未设限 run 与 v2.5.0 行为字节等价 + 事件 schema 仅 additive + 既有 jsonl 文件追加不改写。
+4. 其余条目(检测判据/budget 面/halting 归调用方/版本 bump)不变。
+
+以此附录为准,与原 §3 冲突处按本附录执行。
