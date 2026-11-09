@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**Observability Platform for Agent**
+**Observability Module for Agent**
 
 *Tracing · Metrics · Alerting · Anomaly Detection*
 
@@ -16,7 +16,7 @@
 
 ## Project Overview
 
-claw-obs is the **Observability Platform** for OpenClaw agents: threshold and
+claw-obs is the **Observability Module** for agent: threshold and
 composite alerting, metrics aggregation with dashboard export, process-behavior
 metrics with snowball early-warning detection, progress-stall detection, and a
 report-only resource budget surface — all in-process, TypeScript, zero external
