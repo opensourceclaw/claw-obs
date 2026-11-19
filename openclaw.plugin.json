@@ -13,9 +13,9 @@
     "anomaly-detection",
     "observability"
   ],
-  "entry": "./index.ts",
+  "entry": "./openclaw_plugin/index.ts",
   "exports": {
-    ".": "./index.ts"
+    ".": "./openclaw_plugin/index.ts"
   },
   "configSchema": {
     "type": "object",
