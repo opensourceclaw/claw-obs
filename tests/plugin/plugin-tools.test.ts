@@ -23,7 +23,29 @@ describe("claw-obs tool registration (modern registerTools)", () => {
     __resetForTests();
   });
 
+  /** Register and unwrap the MCP envelope (asserting it on every call). */
   function reg() {
+    const { api, tools: raw } = collectTools();
+    registerTools(api as never);
+    const tools = new Map<string, ToolLike>();
+    for (const [name, tool] of raw) {
+      tools.set(name, {
+        ...tool,
+        execute: async (id, params) => {
+          const envelope = (await tool.execute(id, params)) as {
+            content?: Array<{ type?: string; text?: string }>;
+          };
+          expect(Array.isArray(envelope.content), `${name}.content must be an array`).toBe(true);
+          expect(envelope.content![0]?.type).toBe("text");
+          return JSON.parse(envelope.content![0]!.text!);
+        },
+      });
+    }
+    return tools;
+  }
+
+  /** Raw registered tools, for the envelope-shape contract test. */
+  function regRaw() {
     const { api, tools } = collectTools();
     registerTools(api as never);
     return tools;
@@ -86,5 +108,25 @@ describe("claw-obs tool registration (modern registerTools)", () => {
     const result = (await exportTool.execute("id-2", {})) as { components: { component: string }[] };
     expect(result.components).toHaveLength(1);
     expect(result.components[0].component).toBe("api");
+  });
+
+  it("every execute returns MCP content blocks (host marshalling contract)", async () => {
+    const tools = regRaw();
+    const calls: Array<[string, Record<string, unknown>]> = [
+      ["obs_add_alert_rule", { rule: { id: "shape", metric: "m", threshold: 1, comparison: "gt", severity: "warning", cooldownMs: 0 } }],
+      ["obs_evaluate_alerts", { metric: "m", value: 2 }],
+      ["obs_alert_stats", {}],
+      ["obs_collect_metrics", { component: "shape", metrics: { x: 1 } }],
+      ["obs_aggregate_metrics", {}],
+      ["obs_export_dashboard", {}],
+    ];
+    for (const [name, params] of calls) {
+      const envelope = (await tools.get(name)!.execute("shape", params)) as {
+        content?: Array<{ type?: string; text?: string }>;
+      };
+      expect(Array.isArray(envelope.content), `${name}.content`).toBe(true);
+      expect(envelope.content![0].type).toBe("text");
+      expect(() => JSON.parse(envelope.content![0].text!)).not.toThrow();
+    }
   });
 });
