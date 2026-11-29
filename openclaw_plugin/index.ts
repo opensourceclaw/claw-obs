@@ -35,6 +35,20 @@ export type { AlertRule, AlertEvent, AlertStats, ComponentMetrics, DashboardData
  * Registers the observability tools on the given plugin API.
  * Extracted so tests can drive registration with a mock API.
  */
+
+/**
+ * OpenClaw 2026.11.5 validates every plugin tool result as MCP content blocks:
+ * `result.content` MUST be an array. A bare execute() return is dropped by the
+ * marshaller (content: undefined). Same contract as claw-mem's toToolResult().
+ */
+export function toToolResult(payload: unknown): {
+  content: Array<{ type: "text"; text: string }>;
+} {
+  return {
+    content: [{ type: "text", text: JSON.stringify(payload ?? {}) }],
+  };
+}
+
 export function registerTools(api: {
   registerTool(tool: Record<string, unknown>): void;
 }): void {
@@ -48,7 +62,7 @@ export function registerTools(api: {
     }),
     async execute(_id, params: { rule: AlertRule }) {
       alerting.addRule(params.rule);
-      return { ok: true, ruleId: params.rule.id };
+      return toToolResult({ ok: true, ruleId: params.rule.id });
     },
   });
 
@@ -60,7 +74,7 @@ export function registerTools(api: {
       value: Type.Number({ description: "Metric value" }),
     }),
     async execute(_id, params: { metric: string; value: number }) {
-      return alerting.evaluate(params.metric, params.value);
+      return toToolResult(alerting.evaluate(params.metric, params.value));
     },
   });
 
@@ -69,7 +83,7 @@ export function registerTools(api: {
     description: "Return alert statistics (total, bySeverity, lastAlertAt).",
     parameters: Type.Object({}),
     async execute() {
-      return alerting.getStats();
+      return toToolResult(alerting.getStats());
     },
   });
 
@@ -82,7 +96,7 @@ export function registerTools(api: {
     }),
     async execute(_id, params: { component: string; metrics: Record<string, number> }) {
       metrics.collect(params.component, params.metrics);
-      return { ok: true, component: params.component };
+      return toToolResult({ ok: true, component: params.component });
     },
   });
 
@@ -91,7 +105,7 @@ export function registerTools(api: {
     description: "Return min/max/avg aggregates across collected metric samples.",
     parameters: Type.Object({}),
     async execute() {
-      return metrics.aggregate();
+      return toToolResult(metrics.aggregate());
     },
   });
 
@@ -100,7 +114,7 @@ export function registerTools(api: {
     description: "Export the full metrics dashboard (components, aggregates, trends).",
     parameters: Type.Object({}),
     async execute() {
-      return metrics.exportDashboard();
+      return toToolResult(metrics.exportDashboard());
     },
   });
 }
