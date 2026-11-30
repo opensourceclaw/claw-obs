@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.7.0] - 2026-11-30
+
+### Added
+
+- **reload.turnHandover (#4)** — manifest opts into OpenClaw 2026.11.5 reload handover.
+
+### Changed
+
+- **Manifest-root docs closeout (#3)** — README points at the root `openclaw.plugin.json`.
+- **CI modernization (#3)** — actions/checkout, setup-node, upload-artifact v7; CI Node 24.
+
 ## [2.6.0] - 2026-10-28
 
 ### Added
