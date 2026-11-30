@@ -10,7 +10,7 @@
 **Timestamp**: 2026-11-30T09:12:00+08:00
 **Project**: claw-obs（opensourceclaw/claw-obs）
 **Branch**: `docs/manifest-root-closeout-20261130`
-**Freeze SHA**: `31d28db`（代码内容）/ 回执提交见分支头
+**Freeze SHA**: `58d8142`（docs `31d28db` + CI `58d8142`）
 **PR**: https://github.com/opensourceclaw/claw-obs/pull/3
 **Task**: `devclaw/inbox/inbox-code/task-friday-claw-family-techdebt-20261130.md`
 **protocol_version**: "4.5.3"
@@ -31,7 +31,7 @@
 
 | 项 | 结果 |
 |---|---|
-| PR CI（追加 CI 改动后复跑） | build ✅ / test ✅（见 PR checks 最新 run） |
+| PR CI（`58d8142`） | [run 46332503643](https://github.com/opensourceclaw/claw-obs/actions/runs/46332503643) — build ✅ 26s / test ✅ 28s |
 | 本地全量测试（manifest move 后基线） | 19 files / 99 tests 绿（PR #3 描述，本运行未重跑全量） |
 | root manifest 在位 | `openclaw.plugin.json` tracked，`activation.onStartup: true` ✅ |
 
