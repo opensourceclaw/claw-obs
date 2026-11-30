@@ -7,7 +7,7 @@
 *Tracing · Metrics · Alerting · Anomaly Detection*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/Version-2.6.0-blue.svg)](https://github.com/opensourceclaw/claw-obs/releases/tag/v2.6.0)
+[![Version](https://img.shields.io/badge/Version-2.7.0-blue.svg)](https://github.com/opensourceclaw/claw-obs/releases/tag/v2.7.0)
 [![CI](https://github.com/opensourceclaw/claw-obs/actions/workflows/ci.yml/badge.svg)](https://github.com/opensourceclaw/claw-obs/actions/workflows/ci.yml)
 
 </div>
