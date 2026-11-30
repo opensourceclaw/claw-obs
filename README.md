@@ -141,8 +141,8 @@ npm run build
 
 ### As OpenClaw Plugin
 
-The plugin **id** is `claw-obs` (kind `observability`). The manifest lives at
-`openclaw_plugin/openclaw.plugin.json` (layout unification); the entry is
+The plugin **id** is `claw-obs` (kind `observability`). The manifest lives at the
+repository root, `openclaw.plugin.json` (standard family layout); the entry is
 `./openclaw_plugin/index.ts` and `activation.onStartup: true` — the six
 `obs_*` tools register automatically at gateway startup.
 
