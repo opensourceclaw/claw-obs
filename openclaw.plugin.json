@@ -38,5 +38,8 @@
       "obs_aggregate_metrics",
       "obs_export_dashboard"
     ]
+  },
+  "reload": {
+    "turnHandover": true
   }
 }
