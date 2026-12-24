@@ -36,7 +36,12 @@
       "obs_alert_stats",
       "obs_collect_metrics",
       "obs_aggregate_metrics",
-      "obs_export_dashboard"
+      "obs_export_dashboard",
+      "obs_detect_stall",
+      "obs_evaluate_budget",
+      "obs_process_events",
+      "obs_behavior_metrics",
+      "obs_detect_snowball"
     ]
   },
   "reload": {

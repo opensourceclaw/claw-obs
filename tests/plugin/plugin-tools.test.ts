@@ -51,15 +51,20 @@ describe("claw-obs tool registration (modern registerTools)", () => {
     return tools;
   }
 
-  it("registers exactly 6 tools", () => {
+  it("registers exactly 11 tools (6 core + 5 WI-10 additions)", () => {
     const tools = reg();
     expect([...tools.keys()].sort()).toEqual([
       "obs_add_alert_rule",
       "obs_aggregate_metrics",
       "obs_alert_stats",
+      "obs_behavior_metrics",
       "obs_collect_metrics",
+      "obs_detect_snowball",
+      "obs_detect_stall",
       "obs_evaluate_alerts",
+      "obs_evaluate_budget",
       "obs_export_dashboard",
+      "obs_process_events",
     ]);
   });
 
@@ -119,6 +124,11 @@ describe("claw-obs tool registration (modern registerTools)", () => {
       ["obs_collect_metrics", { component: "shape", metrics: { x: 1 } }],
       ["obs_aggregate_metrics", {}],
       ["obs_export_dashboard", {}],
+      ["obs_detect_stall", { input: { runId: "shape-run", windows: [] } }],
+      ["obs_evaluate_budget", { runId: "shape-run", usage: {}, budget: {}, at: 1 }],
+      ["obs_process_events", { projectRoot: "/nonexistent-shape-root" }],
+      ["obs_behavior_metrics", { records: [] }],
+      ["obs_detect_snowball", { records: [] }],
     ];
     for (const [name, params] of calls) {
       const envelope = (await tools.get(name)!.execute("shape", params)) as {
