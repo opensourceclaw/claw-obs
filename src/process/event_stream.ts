@@ -32,6 +32,39 @@ export function defaultProcessEventStreamPath(projectRoot: string): string {
 }
 
 /**
+ * Read events from a JSONL stream (read-only counterpart of appendProcessEvents,
+ * exposed through the `obs_process_events` tool — v11.8.0 WI-10).
+ *
+ * Fail-safe by contract: a missing, empty or unreadable stream returns `[]` —
+ * never an error, never `null`. Blank lines are skipped; a malformed line is
+ * skipped rather than allowed to fail the whole read (observation must never
+ * block a pipeline). Existing file contents are never modified.
+ */
+export function readProcessEvents(streamPath: string): ProcessEvent[] {
+  if (typeof streamPath !== "string" || streamPath.trim() === "") return [];
+  let raw: string;
+  try {
+    raw = fs.readFileSync(streamPath, "utf-8");
+  } catch {
+    return [];
+  }
+  const events: ProcessEvent[] = [];
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (trimmed === "") continue;
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (parsed !== null && typeof parsed === "object" && !Array.isArray(parsed)) {
+        events.push(parsed as ProcessEvent);
+      }
+    } catch {
+      // malformed line: skip — one bad line never blocks the readable ones
+    }
+  }
+  return events;
+}
+
+/**
  * Append events as JSONL. Returns `{ ok: true, written: 0 }` for an empty
  * batch without touching the filesystem. Any I/O or serialization failure is
  * caught and reported — never thrown.
