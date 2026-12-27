@@ -1,0 +1,11 @@
+# Dependabot version updates configuration (added 2026-12-27 deps-refresh:
+# this repo previously had alerts but no dependabot.yml, so no PRs were opened).
+# Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
