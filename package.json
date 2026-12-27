@@ -17,7 +17,7 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@earendil-works/pi-agent-core": "^0.84.2",
+    "@earendil-works/pi-agent-core": "^1.11.0",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.12",
     "typescript": "^5.0.0",
@@ -33,7 +33,7 @@
     ".": "./openclaw_plugin/index.ts"
   },
   "peerDependencies": {
-    "@earendil-works/pi-agent-core": "^0.84.2",
+    "@earendil-works/pi-agent-core": "^1.11.0",
     "openclaw": ">=2026.3.28"
   },
   "dependencies": {
