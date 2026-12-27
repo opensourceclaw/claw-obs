@@ -22,7 +22,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "typescript": "^5.0.0",
     "vitest": "^4.1.12",
-    "openclaw": "2026.9.2"
+    "openclaw": "2026.12.19"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
