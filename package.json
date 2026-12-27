@@ -19,9 +19,10 @@
   "devDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2",
     "@types/node": "^20.0.0",
-    "@vitest/coverage-v8": "^1.6.1",
+    "@vitest/coverage-v8": "^4.1.12",
     "typescript": "^5.0.0",
-    "vitest": "^1.0.0"
+    "vitest": "^4.1.12",
+    "openclaw": "2026.9.2"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -38,5 +39,34 @@
   "dependencies": {
     "@sinclair/typebox": "0.34.52"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "overrides": {
+    "vite": "6.4.6",
+    "tinypool": "2.1.2",
+    "cross-spawn": "7.1.1",
+    "proxy-addr": "2.0.8",
+    "undici": "8.14.1",
+    "tar": "8.0.2",
+    "hono": "4.13.26",
+    "fast-uri": "3.1.9",
+    "ip-address": "10.7.8",
+    "brace-expansion": "5.0.12",
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "css-what": "8.1.0",
+    "protobufjs": "7.6.6",
+    "qs": "6.16.1",
+    "@hono/node-server": "2.1.6",
+    "domutils": "4.1.2",
+    "nanoid": "3.3.18",
+    "postcss": "8.5.23",
+    "source-map-js": "1.2.2",
+    "ws": "8.23.4",
+    "body-parser": "2.4.0",
+    "zod": "4.6.7",
+    "glob": "14.0.6",
+    "minimatch": "11.0.27",
+    "esbuild": "0.25.0",
+    "semver": "7.8.6",
+    "parse5": "8.1.1"
+  }
 }
