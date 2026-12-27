@@ -101,7 +101,8 @@ fail-safe detectors, and an event stream — and exposes it as agent-native tool
 
 | Version | Date | Theme | Status |
 |---------|------|-------|--------|
-| v2.6.0 | 2026-10-28 | Stall detection (3 fail-safe criteria) + resource budget surface + local process-event stream | Current |
+| v2.7.0 | 2026-11-30 | reload.turnHandover (#4) | Current |
+| v2.6.0 | 2026-10-28 | Stall detection (3 fail-safe criteria) + resource budget surface + local process-event stream | |
 | v2.5.0 | — | Composite alerting (AND/OR, full-snapshot events) + process behavior metrics + snowball early-warning (documented in module headers; no CHANGELOG entry) | |
 | v2.4.0 | 2026-08-22 | pi agent adapter (`pi_plugin/`, same 6 tools via shared engines) | |
 | v2.3.0 | — | Multi-metrics aggregation + dashboard export (`MetricsAggregator`) | |
